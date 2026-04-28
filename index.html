@@ -3,138 +3,194 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Piyush Raj | Data Visualization & Analysis Portfolio</title>
+    <title>Piyush Raj | Data Analyst</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Navbar -->
     <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span class="logo-text">PR</span>
+        <div class="navbar-inner">
+            <a href="#" class="nav-logo">Piyush Raj</a>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="https://drive.google.com/uc?export=download&id=1LAfITtivnQy-Nu_eslj0Vo_uFyUuHAfn" class="btn btn-primary" target="_blank" download>
+                    Download Resume
+                </a>
             </div>
-            <ul class="nav-menu">
-                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
-                <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
-                <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
-                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
-                <li class="nav-item">
-                    <a href="https://drive.google.com/uc?export=download&id=1LAfITtivnQy-Nu_eslj0Vo_uFyUuHAfn"
-                       class="nav-link resume-btn"
-                       target="_blank"
-                       download>
-                        <i class="fas fa-download"></i> Resume
-                    </a>
-                </li>
-            </ul>
             <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
         </div>
     </nav>
 
-    <!-- Home Section -->
-    <section id="home" class="home">
-        <div class="home-container">
-            <div class="home-content">
-                <h1 class="home-title">Hi, I'm <span class="highlight">Piyush Raj</span></h1>
-                <h2 class="home-subtitle">Data Visualization & Analysis Specialist</h2>
-                <p class="home-description">
-                    Transforming complex datasets into actionable insights through powerful visualizations and analytical storytelling.
-                    Passionate about uncovering patterns that drive business decisions.
-                </p>
-                <div class="home-buttons">
-                    <a href="#projects" class="btn btn-primary">View Projects</a>
-                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
-                </div>
-            </div>
-            <div class="home-visual">
-                <div class="data-visual">
-                    <div class="bar-chart">
-                        <div class="bar" style="height: 60%;"></div>
-                        <div class="bar" style="height: 80%;"></div>
-                        <div class="bar" style="height: 45%;"></div>
-                        <div class="bar" style="height: 90%;"></div>
-                        <div class="bar" style="height: 70%;"></div>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <p class="hero-label">Data Analyst</p>
+                    <h1 class="hero-title">Transforming data into actionable insights</h1>
+                    <p class="hero-subtitle">Specialized in data visualization, analysis, and dashboarding. I turn complex datasets into clear, compelling stories that drive business decisions.</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">View Projects</a>
+                        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
                     </div>
-                    <div class="pie-chart"></div>
-                    <div class="line-chart"></div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-card-header">Key Metrics</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Projects Completed</span>
+                        <span class="stat-value highlight">10+</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Data Rows Processed</span>
+                        <span class="stat-value">230K+</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Tools Mastered</span>
+                        <span class="stat-value">8+</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Dashboards Built</span>
+                        <span class="stat-value">5+</span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="projects">
+    <section id="projects">
         <div class="container">
-            <h2 class="section-title">Projects</h2>
-            <p class="section-subtitle">Showcasing my work in data analysis and visualization</p>
+            <div class="section-header">
+                <p class="section-label">Work</p>
+                <h2 class="section-title">Projects</h2>
+            </div>
             <div class="projects-grid">
                 <!-- Project 1 -->
                 <div class="project-card">
-                    <div class="project-icon">
-                        <i class="fas fa-chart-line"></i>
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">User Engagement & Revenue Optimization</h3>
+                            <p class="project-subtitle">Streaming Platform Analysis</p>
+                        </div>
+                        <div class="project-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 3v18h18"/>
+                                <path d="M18 17V9"/>
+                                <path d="M13 17V5"/>
+                                <path d="M8 17v-3"/>
+                            </svg>
+                        </div>
                     </div>
-                    <h3 class="project-title">User Engagement & Revenue Optimization Analysis</h3>
-                    <p class="project-subtitle">Streaming Platform</p>
-                    <div class="project-tools">
-                        <span class="tool-tag">Google Sheets</span>
+                    <div class="project-section">
+                        <p class="project-section-label">Context</p>
+                        <p class="project-section-content">Analyzed a 10,000+ record streaming dataset to understand user behavior patterns and revenue drivers across different subscription tiers.</p>
                     </div>
-                    <ul class="project-details">
-                        <li>Cleaned a 10,000+ record streaming dataset to 5,025 rows using mode/median imputation and standardization</li>
-                        <li>Built pivot tables analyzing revenue by subscription plan, engagement by device/content type, and retention patterns</li>
-                        <li>Designed an interactive dashboard with KPI cards and dynamic filters for subscription plan, country, device, and content type</li>
-                        <li>Identified that premium tiers drive the highest revenue and a few countries account for the majority of platform revenue</li>
-                    </ul>
+                    <div class="project-section">
+                        <p class="project-section-label">Action</p>
+                        <p class="project-section-content">Cleaned data using mode/median imputation, built pivot tables for revenue and engagement analysis, and designed an interactive dashboard with dynamic filters.</p>
+                    </div>
+                    <div class="project-section">
+                        <p class="project-section-label">Result</p>
+                        <p class="project-section-content">Identified that premium tiers drive the highest revenue and a few countries account for the majority of platform revenue, enabling targeted optimization strategies.</p>
+                    </div>
+                    <div class="project-section">
+                        <p class="project-section-label">Tools</p>
+                        <div class="project-tags">
+                            <span class="tag">Google Sheets</span>
+                            <span class="tag">Pivot Tables</span>
+                            <span class="tag">Dashboarding</span>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Project 2 -->
                 <div class="project-card">
-                    <div class="project-icon">
-                        <i class="fas fa-utensils"></i>
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">Zomato Restaurants Dashboard</h3>
+                            <p class="project-subtitle">Metropolitan Areas Analysis</p>
+                        </div>
+                        <div class="project-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 3v18h18"/>
+                                <circle cx="9" cy="9" r="2"/>
+                                <circle cx="15" cy="15" r="2"/>
+                                <path d="M9 11v4"/>
+                                <path d="M15 13v-4"/>
+                            </svg>
+                        </div>
                     </div>
-                    <h3 class="project-title">Zomato Restaurants Dashboard</h3>
-                    <p class="project-subtitle">Metropolitan Areas Analysis</p>
-                    <div class="project-tools">
-                        <span class="tool-tag">Python (Pandas)</span>
-                        <span class="tool-tag">Tableau</span>
+                    <div class="project-section">
+                        <p class="project-section-label">Context</p>
+                        <p class="project-section-content">Analyzed 1,23,657 rows of restaurant data across 13 Indian metro cities to understand dining patterns and performance metrics.</p>
                     </div>
-                    <ul class="project-details">
-                        <li>Performed end-to-end ETL on a 1,23,657-row Kaggle dataset covering 13 Indian metro cities, reducing it to 1,01,530 clean rows</li>
-                        <li>Handled 26.1% null dining ratings via City+Cuisine median imputation, removed 22,127 duplicates, and clipped price outliers to [INR 5–3,000]</li>
-                        <li>Engineered KPIs including rating_gap (dine-in vs delivery) and avg_item_votes per cuisine to surface city-level performance insights</li>
-                        <li>Built a Tableau dashboard visualizing rating gaps, top cuisines by engagement, bestseller tag impact, and pricing distribution across cities</li>
-                    </ul>
+                    <div class="project-section">
+                        <p class="project-section-label">Action</p>
+                        <p class="project-section-content">Performed end-to-end ETL, handled 26.1% null ratings via median imputation, removed 22,127 duplicates, and engineered KPIs including rating_gap and avg_item_votes.</p>
+                    </div>
+                    <div class="project-section">
+                        <p class="project-section-label">Result</p>
+                        <p class="project-section-content">Built a comprehensive Tableau dashboard visualizing rating gaps, top cuisines by engagement, bestseller tag impact, and pricing distribution across cities.</p>
+                    </div>
+                    <div class="project-section">
+                        <p class="project-section-label">Tools</p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Pandas</span>
+                            <span class="tag">Tableau</span>
+                            <span class="tag">ETL</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="skills">
+    <section id="skills">
         <div class="container">
-            <h2 class="section-title">Skills</h2>
-            <p class="section-subtitle">Technical expertise and tools I work with</p>
+            <div class="section-header">
+                <p class="section-label">Expertise</p>
+                <h2 class="section-title">Skills</h2>
+            </div>
             <div class="skills-grid">
-                <div class="skill-category">
-                    <div class="skill-icon">
-                        <i class="fas fa-code"></i>
+                <div class="skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-card-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="16 18 22 12 16 6"/>
+                                <polyline points="8 6 2 12 8 18"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-card-title">Languages</h3>
                     </div>
-                    <h3 class="skill-title">Languages</h3>
                     <div class="skill-items">
                         <span class="skill-item">Python</span>
                         <span class="skill-item">SQL</span>
                     </div>
                 </div>
 
-                <div class="skill-category">
-                    <div class="skill-icon">
-                        <i class="fas fa-cubes"></i>
+                <div class="skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-card-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                <line x1="8" y1="21" x2="16" y2="21"/>
+                                <line x1="12" y1="17" x2="12" y2="21"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-card-title">Libraries</h3>
                     </div>
-                    <h3 class="skill-title">Libraries</h3>
                     <div class="skill-items">
                         <span class="skill-item">Pandas</span>
                         <span class="skill-item">NumPy</span>
@@ -142,11 +198,17 @@
                     </div>
                 </div>
 
-                <div class="skill-category">
-                    <div class="skill-icon">
-                        <i class="fas fa-chart-bar"></i>
+                <div class="skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-card-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                <path d="M3 9h18"/>
+                                <path d="M9 21V9"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-card-title">Visualization</h3>
                     </div>
-                    <h3 class="skill-title">Visualization</h3>
                     <div class="skill-items">
                         <span class="skill-item">Tableau</span>
                         <span class="skill-item">Google Sheets</span>
@@ -154,11 +216,15 @@
                     </div>
                 </div>
 
-                <div class="skill-category">
-                    <div class="skill-icon">
-                        <i class="fas fa-tools"></i>
+                <div class="skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-card-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-card-title">Tools</h3>
                     </div>
-                    <h3 class="skill-title">Tools</h3>
                     <div class="skill-items">
                         <span class="skill-item">Excel</span>
                         <span class="skill-item">Google Sheets</span>
@@ -166,16 +232,21 @@
                     </div>
                 </div>
 
-                <div class="skill-category">
-                    <div class="skill-icon">
-                        <i class="fas fa-tasks"></i>
+                <div class="skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-card-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                                <polyline points="2 17 12 22 22 17"/>
+                                <polyline points="2 12 12 17 22 12"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-card-title">Core Skills</h3>
                     </div>
-                    <h3 class="skill-title">Expertise</h3>
                     <div class="skill-items">
                         <span class="skill-item">Data Cleaning</span>
                         <span class="skill-item">EDA</span>
                         <span class="skill-item">Dashboarding</span>
-                        <span class="skill-item">Pivot Tables</span>
                         <span class="skill-item">Feature Engineering</span>
                     </div>
                 </div>
@@ -184,48 +255,63 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact">
+    <section id="contact">
         <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="section-subtitle">Let's connect and discuss opportunities</p>
-            <div class="contact-links">
+            <div class="section-header">
+                <p class="section-label">Connect</p>
+                <h2 class="section-title">Get in Touch</h2>
+            </div>
+            <div class="contact-grid">
                 <a href="mailto:piyush.raj24012006@gmail.com" class="contact-card">
-                    <div class="contact-icon">
-                        <i class="fas fa-envelope"></i>
+                    <div class="contact-card-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
                     </div>
-                    <div class="contact-info">
-                        <h3>Email</h3>
-                        <p>piyush.raj24012006@gmail.com</p>
+                    <div class="contact-card-info">
+                        <p class="contact-card-label">Email</p>
+                        <p class="contact-card-value">piyush.raj24012006@gmail.com</p>
                     </div>
                 </a>
 
                 <a href="https://www.linkedin.com/in/piyush-raj-439930323/" target="_blank" class="contact-card">
-                    <div class="contact-icon">
-                        <i class="fab fa-linkedin"></i>
+                    <div class="contact-card-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
                     </div>
-                    <div class="contact-info">
-                        <h3>LinkedIn</h3>
-                        <p>Connect with me</p>
+                    <div class="contact-card-info">
+                        <p class="contact-card-label">LinkedIn</p>
+                        <p class="contact-card-value">piyush-raj-439930323</p>
                     </div>
                 </a>
 
                 <a href="https://github.com/Piyush-08-bot" target="_blank" class="contact-card">
-                    <div class="contact-icon">
-                        <i class="fab fa-github"></i>
+                    <div class="contact-card-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                        </svg>
                     </div>
-                    <div class="contact-info">
-                        <h3>GitHub</h3>
-                        <p>View my repositories</p>
+                    <div class="contact-card-info">
+                        <p class="contact-card-label">GitHub</p>
+                        <p class="contact-card-value">Piyush-08-bot</p>
                     </div>
                 </a>
 
                 <a href="https://www.kaggle.com/piyushraj2024" target="_blank" class="contact-card">
-                    <div class="contact-icon">
-                        <i class="fab fa-kaggle"></i>
+                    <div class="contact-card-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
                     </div>
-                    <div class="contact-info">
-                        <h3>Kaggle</h3>
-                        <p>Check my profile</p>
+                    <div class="contact-card-info">
+                        <p class="contact-card-label">Kaggle</p>
+                        <p class="contact-card-value">piyushraj2024</p>
                     </div>
                 </a>
             </div>
@@ -234,8 +320,12 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2024 Piyush Raj. All rights reserved.</p>
+        <div class="footer-content">
+            <p class="footer-text">&copy; 2024 Piyush Raj. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="https://github.com/Piyush-08-bot/DVA_portfolio" target="_blank" class="footer-link">Source</a>
+                <a href="https://drive.google.com/uc?export=download&id=1LAfITtivnQy-Nu_eslj0Vo_uFyUuHAfn" target="_blank" class="footer-link">Resume</a>
+            </div>
         </div>
     </footer>
 
