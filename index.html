@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piyush Raj | Data Visualization & Analysis Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">PR</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+                <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                <li class="nav-item">
+                    <a href="https://drive.google.com/uc?export=download&id=1LAfITtivnQy-Nu_eslj0Vo_uFyUuHAfn"
+                       class="nav-link resume-btn"
+                       target="_blank"
+                       download>
+                        <i class="fas fa-download"></i> Resume
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="home">
+        <div class="home-container">
+            <div class="home-content">
+                <h1 class="home-title">Hi, I'm <span class="highlight">Piyush Raj</span></h1>
+                <h2 class="home-subtitle">Data Visualization & Analysis Specialist</h2>
+                <p class="home-description">
+                    Transforming complex datasets into actionable insights through powerful visualizations and analytical storytelling.
+                    Passionate about uncovering patterns that drive business decisions.
+                </p>
+                <div class="home-buttons">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+            </div>
+            <div class="home-visual">
+                <div class="data-visual">
+                    <div class="bar-chart">
+                        <div class="bar" style="height: 60%;"></div>
+                        <div class="bar" style="height: 80%;"></div>
+                        <div class="bar" style="height: 45%;"></div>
+                        <div class="bar" style="height: 90%;"></div>
+                        <div class="bar" style="height: 70%;"></div>
+                    </div>
+                    <div class="pie-chart"></div>
+                    <div class="line-chart"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <p class="section-subtitle">Showcasing my work in data analysis and visualization</p>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="project-title">User Engagement & Revenue Optimization Analysis</h3>
+                    <p class="project-subtitle">Streaming Platform</p>
+                    <div class="project-tools">
+                        <span class="tool-tag">Google Sheets</span>
+                    </div>
+                    <ul class="project-details">
+                        <li>Cleaned a 10,000+ record streaming dataset to 5,025 rows using mode/median imputation and standardization</li>
+                        <li>Built pivot tables analyzing revenue by subscription plan, engagement by device/content type, and retention patterns</li>
+                        <li>Designed an interactive dashboard with KPI cards and dynamic filters for subscription plan, country, device, and content type</li>
+                        <li>Identified that premium tiers drive the highest revenue and a few countries account for the majority of platform revenue</li>
+                    </ul>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="project-title">Zomato Restaurants Dashboard</h3>
+                    <p class="project-subtitle">Metropolitan Areas Analysis</p>
+                    <div class="project-tools">
+                        <span class="tool-tag">Python (Pandas)</span>
+                        <span class="tool-tag">Tableau</span>
+                    </div>
+                    <ul class="project-details">
+                        <li>Performed end-to-end ETL on a 1,23,657-row Kaggle dataset covering 13 Indian metro cities, reducing it to 1,01,530 clean rows</li>
+                        <li>Handled 26.1% null dining ratings via City+Cuisine median imputation, removed 22,127 duplicates, and clipped price outliers to [INR 5–3,000]</li>
+                        <li>Engineered KPIs including rating_gap (dine-in vs delivery) and avg_item_votes per cuisine to surface city-level performance insights</li>
+                        <li>Built a Tableau dashboard visualizing rating gaps, top cuisines by engagement, bestseller tag impact, and pricing distribution across cities</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <p class="section-subtitle">Technical expertise and tools I work with</p>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="skill-title">Languages</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Python</span>
+                        <span class="skill-item">SQL</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-icon">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <h3 class="skill-title">Libraries</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Pandas</span>
+                        <span class="skill-item">NumPy</span>
+                        <span class="skill-item">Matplotlib</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3 class="skill-title">Visualization</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Tableau</span>
+                        <span class="skill-item">Google Sheets</span>
+                        <span class="skill-item">Looker Studio</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="skill-title">Tools</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Excel</span>
+                        <span class="skill-item">Google Sheets</span>
+                        <span class="skill-item">Kaggle</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3 class="skill-title">Expertise</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">Data Cleaning</span>
+                        <span class="skill-item">EDA</span>
+                        <span class="skill-item">Dashboarding</span>
+                        <span class="skill-item">Pivot Tables</span>
+                        <span class="skill-item">Feature Engineering</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Let's connect and discuss opportunities</p>
+            <div class="contact-links">
+                <a href="mailto:piyush.raj24012006@gmail.com" class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h3>Email</h3>
+                        <p>piyush.raj24012006@gmail.com</p>
+                    </div>
+                </a>
+
+                <a href="https://www.linkedin.com/in/piyush-raj-439930323/" target="_blank" class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h3>LinkedIn</h3>
+                        <p>Connect with me</p>
+                    </div>
+                </a>
+
+                <a href="https://github.com/Piyush-08-bot" target="_blank" class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h3>GitHub</h3>
+                        <p>View my repositories</p>
+                    </div>
+                </a>
+
+                <a href="https://www.kaggle.com/piyushraj2024" target="_blank" class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-kaggle"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h3>Kaggle</h3>
+                        <p>Check my profile</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Piyush Raj. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
