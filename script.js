@@ -1,54 +1,58 @@
 // Mobile Navigation Toggle
-const hamburger = document.querySelector('.hamburger');
-const navLinks = document.querySelector('.nav-links');
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileLinks = document.querySelectorAll('.mobile-link');
 
-hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-});
+function toggleMenu() {
+    mobileMenuBtn.classList.toggle('active');
+    
+    if (mobileMenuBtn.classList.contains('active')) {
+        mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = 'hidden';
+    } else {
+        mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = '';
+    }
+}
 
-// Close mobile menu when clicking on a link
-document.querySelectorAll('.nav-link').forEach(link => {
+mobileMenuBtn.addEventListener('click', toggleMenu);
+
+mobileLinks.forEach(link => {
     link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-    });
-});
-
-// Smooth scroll for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (href === '#') return;
-
-        e.preventDefault();
-        const target = document.querySelector(href);
-        if (target) {
-            const offsetTop = target.offsetTop - 64; // Account for fixed navbar
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
+        if (mobileMenuBtn.classList.contains('active')) {
+            toggleMenu();
         }
     });
 });
 
-// Add active state to nav links based on scroll position
+// Scroll to Top Button Visibility
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+
 window.addEventListener('scroll', () => {
-    const sections = document.querySelectorAll('section');
-    const navLinks = document.querySelectorAll('.nav-link');
+    if (window.scrollY > 300) {
+        scrollTopBtn.classList.remove('translate-y-16', 'opacity-0');
+    } else {
+        scrollTopBtn.classList.add('translate-y-16', 'opacity-0');
+    }
+});
 
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (window.scrollY >= sectionTop - 100) {
-            current = section.getAttribute('id');
-        }
+scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
     });
+});
 
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
+// Navbar background effect on scroll
+const navbar = document.getElementById('navbar');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'shadow-slate-200', 'border-b', 'border-slate-200');
+        navbar.classList.remove('py-4');
+        navbar.classList.add('py-2');
+    } else {
+        navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'shadow-slate-200', 'border-b', 'border-slate-200', 'py-2');
+        navbar.classList.add('py-4');
+    }
 });

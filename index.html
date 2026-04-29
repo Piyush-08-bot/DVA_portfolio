@@ -1,66 +1,155 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Piyush Raj | Data Analyst</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body class="bg-stone-50 text-slate-700 font-sans antialiased overflow-x-hidden selection:bg-blue-200 selection:text-blue-900">
+    <!-- Ambient Background -->
+    <div class="fixed inset-0 z-[-1] bg-stone-50 bg-grid">
+        <!-- Subtle radial gradient overlay to fade out the grid at the edges -->
+        <div class="absolute inset-0 bg-stone-50 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,white_100%)]"></div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" class="fixed bottom-8 right-8 p-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20 transition-all duration-300 translate-y-16 opacity-0 z-50 flex items-center justify-center group" aria-label="Scroll to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:-translate-y-1 transition-transform">
+            <polyline points="18 15 12 9 6 15"/>
+        </svg>
+    </button>
+
     <!-- Navbar -->
-    <nav class="navbar">
-        <div class="navbar-inner">
-            <a href="#" class="nav-logo">Piyush Raj</a>
-            <div class="nav-links">
-                <a href="#home" class="nav-link">Home</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#contact" class="nav-link">Contact</a>
-                <a href="https://drive.google.com/uc?export=download&id=1LAfITtivnQy-Nu_eslj0Vo_uFyUuHAfn" class="btn btn-primary" target="_blank" download>
-                    Download Resume
+    <nav class="fixed top-0 w-full z-40 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="glass-panel rounded-2xl px-6 py-3 flex items-center justify-between">
+                <a href="#" class="text-xl font-bold font-heading text-[#36454F] tracking-tight">
+                    Piyush<span class="text-blue-600">Raj</span>
                 </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#projects" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Projects</a>
+                    <a href="#skills" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Skills</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">Contact</a>
+                    <a href="https://drive.google.com/uc?export=download&id=1e1J6eIS0-ZSsI_x4IY-AQ17ljRVsmp3N" target="_blank" download class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-all shadow-md shadow-blue-500/20 hover:shadow-blue-500/30 hover:-translate-y-0.5">
+                        Download Resume
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <button class="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1.5 z-50 group" id="mobileMenuBtn">
+                    <span class="block w-6 h-0.5 bg-slate-700 transition-transform duration-300 origin-center group-[.active]:rotate-45 group-[.active]:translate-y-2"></span>
+                    <span class="block w-6 h-0.5 bg-slate-700 transition-opacity duration-300 group-[.active]:opacity-0"></span>
+                    <span class="block w-6 h-0.5 bg-slate-700 transition-transform duration-300 origin-center group-[.active]:-rotate-45 group-[.active]:-translate-y-2"></span>
+                </button>
             </div>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobileMenu" class="fixed inset-0 bg-stone-50/95 backdrop-blur-xl z-30 flex flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-opacity duration-300">
+            <a href="#home" class="mobile-link text-2xl font-medium text-slate-700 hover:text-blue-600">Home</a>
+            <a href="#projects" class="mobile-link text-2xl font-medium text-slate-700 hover:text-blue-600">Projects</a>
+            <a href="#skills" class="mobile-link text-2xl font-medium text-slate-700 hover:text-blue-600">Skills</a>
+            <a href="#contact" class="mobile-link text-2xl font-medium text-slate-700 hover:text-blue-600">Contact</a>
+            <a href="https://drive.google.com/uc?export=download&id=1LAfITtivnQy-Nu_eslj0Vo_uFyUuHAfn" target="_blank" download class="px-8 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium mt-4">
+                Download Resume
+            </a>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <p class="hero-label">Data Analyst</p>
-                    <h1 class="hero-title">Transforming data into actionable insights</h1>
-                    <p class="hero-subtitle">Specialized in data visualization, analysis, and dashboarding. I turn complex datasets into clear, compelling stories that drive business decisions.</p>
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">View Projects</a>
-                        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+    <section id="home" class="min-h-screen flex items-center justify-center pt-24 pb-12 px-6 relative">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 z-10">
+                <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full glass-panel border-blue-200 text-blue-600 text-sm font-medium">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
+                    </span>
+                    <span>Available for work</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-extrabold font-heading tracking-tight text-[#36454F] leading-[1.1]">
+                    Transforming data into <br/>
+                    <span class="text-blue-600">actionable insights</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-slate-600 max-w-2xl leading-relaxed">
+                    Data Analyst specialized in data visualization, analysis, and dashboarding. I turn complex datasets into clear, compelling stories that drive business decisions.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#projects" class="px-8 py-4 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors shadow-md shadow-blue-500/20 flex items-center group">
+                        View Projects
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 group-hover:translate-x-1 transition-transform">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="px-8 py-4 rounded-xl glass-panel text-[#36454F] font-medium hover:bg-slate-100 transition-colors flex items-center">
+                        Get in Touch
+                    </a>
+                </div>
+            </div>
+            
+            <div class="relative w-full aspect-square md:aspect-[4/3] flex items-center justify-center">
+                <!-- Decorative Graphic Elements -->
+                <div class="absolute w-full h-full bg-white rounded-2xl overflow-hidden shadow-xl border border-slate-200 flex flex-col p-6">
+                    <!-- Dashboard Header -->
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                        <div class="flex space-x-2">
+                            <div class="w-3 h-3 rounded-full bg-slate-300"></div>
+                            <div class="w-3 h-3 rounded-full bg-slate-300"></div>
+                            <div class="w-3 h-3 rounded-full bg-slate-300"></div>
+                        </div>
+                        <div class="text-xs font-semibold text-slate-500 tracking-wider uppercase">Analytics Overview</div>
+                    </div>
+                    
+                    <!-- Animated Charts -->
+                    <div class="flex-grow flex flex-col justify-end relative">
+                        <!-- Background Grid Lines -->
+                        <div class="absolute inset-0 flex flex-col justify-between z-0">
+                            <div class="border-t border-slate-100 w-full h-0"></div>
+                            <div class="border-t border-slate-100 w-full h-0"></div>
+                            <div class="border-t border-slate-100 w-full h-0"></div>
+                            <div class="border-t border-slate-100 w-full h-0"></div>
+                        </div>
+                        
+                        <!-- Animated Bars -->
+                        <div class="flex justify-between items-end h-4/5 z-10 space-x-2 px-2">
+                            <div class="w-1/6 bg-blue-100 rounded-t-sm animate-[pulse_3s_ease-in-out_infinite]" style="height: 40%"></div>
+                            <div class="w-1/6 bg-blue-200 rounded-t-sm animate-[pulse_3s_ease-in-out_infinite_0.5s]" style="height: 65%"></div>
+                            <div class="w-1/6 bg-blue-400 rounded-t-sm animate-[pulse_3s_ease-in-out_infinite_1s]" style="height: 85%"></div>
+                            <div class="w-1/6 bg-blue-300 rounded-t-sm animate-[pulse_3s_ease-in-out_infinite_1.5s]" style="height: 50%"></div>
+                            <div class="w-1/6 bg-blue-200 rounded-t-sm animate-[pulse_3s_ease-in-out_infinite_2s]" style="height: 70%"></div>
+                        </div>
+
+                        <!-- Animated Line overlay -->
+                        <svg class="absolute inset-0 h-full w-full z-20" preserveAspectRatio="none" viewBox="0 0 100 100">
+                            <path class="animate-[dash_5s_linear_infinite]" stroke="currentColor" fill="none" stroke-width="2" class="text-blue-600" style="stroke-dasharray: 200; stroke-dashoffset: 200;" stroke-linecap="round" stroke-linejoin="round"
+                                  d="M0,80 Q20,60 40,30 T80,50 T100,10" />
+                            
+                            <!-- Points on line -->
+                            <circle cx="40" cy="30" r="3" class="text-white stroke-blue-600 stroke-2 fill-current animate-pulse" />
+                            <circle cx="80" cy="50" r="3" class="text-white stroke-blue-600 stroke-2 fill-current animate-pulse" />
+                            <circle cx="100" cy="10" r="4" class="text-blue-600 fill-current animate-pulse" />
+                        </svg>
                     </div>
                 </div>
-                <div class="stats-card">
-                    <div class="stats-card-header">Key Metrics</div>
-                    <div class="stat-row">
-                        <span class="stat-label">Projects Completed</span>
-                        <span class="stat-value highlight">10+</span>
-                    </div>
-                    <div class="stat-row">
-                        <span class="stat-label">Data Rows Processed</span>
-                        <span class="stat-value">230K+</span>
-                    </div>
-                    <div class="stat-row">
-                        <span class="stat-label">Tools Mastered</span>
-                        <span class="stat-value">8+</span>
-                    </div>
-                    <div class="stat-row">
-                        <span class="stat-label">Dashboards Built</span>
-                        <span class="stat-value">5+</span>
+
+                <!-- Floating Element -->
+                <div class="absolute -right-6 top-12 bg-white p-4 rounded-xl shadow-lg border border-slate-100 animate-[float_4s_ease-in-out_infinite] hidden sm:block">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-green-100 p-2 rounded-lg">
+                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Conversion</p>
+                            <p class="text-sm font-bold text-[#36454F]">+24.5%</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -68,87 +157,99 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-label">Work</p>
-                <h2 class="section-title">Projects</h2>
+    <section id="projects" class="py-24 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16">
+                <p class="text-blue-600 font-medium mb-2 tracking-wide uppercase text-sm">Work</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-[#36454F] font-heading">Featured Projects</h2>
             </div>
-            <div class="projects-grid">
+            
+            <div class="grid lg:grid-cols-2 gap-8">
                 <!-- Project 1 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <div>
-                            <h3 class="project-title">User Engagement & Revenue Optimization</h3>
-                            <p class="project-subtitle">Streaming Platform Analysis</p>
-                        </div>
-                        <div class="project-icon">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M3 3v18h18"/>
-                                <path d="M18 17V9"/>
-                                <path d="M13 17V5"/>
-                                <path d="M8 17v-3"/>
+                <div class="bg-white rounded-3xl p-1 group hover:-translate-y-2 transition-transform duration-300 shadow-md border border-slate-200">
+                    <div class="bg-white rounded-[22px] h-full p-8 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-300">
+                            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600">
+                                <path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
                             </svg>
                         </div>
-                    </div>
-                    <div class="project-section">
-                        <p class="project-section-label">Context</p>
-                        <p class="project-section-content">Analyzed a 10,000+ record streaming dataset to understand user behavior patterns and revenue drivers across different subscription tiers.</p>
-                    </div>
-                    <div class="project-section">
-                        <p class="project-section-label">Action</p>
-                        <p class="project-section-content">Cleaned data using mode/median imputation, built pivot tables for revenue and engagement analysis, and designed an interactive dashboard with dynamic filters.</p>
-                    </div>
-                    <div class="project-section">
-                        <p class="project-section-label">Result</p>
-                        <p class="project-section-content">Identified that premium tiers drive the highest revenue and a few countries account for the majority of platform revenue, enabling targeted optimization strategies.</p>
-                    </div>
-                    <div class="project-section">
-                        <p class="project-section-label">Tools</p>
-                        <div class="project-tags">
-                            <span class="tag">Google Sheets</span>
-                            <span class="tag">Pivot Tables</span>
-                            <span class="tag">Dashboarding</span>
+                        
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="mb-6 flex justify-between items-start gap-4 relative z-20">
+                                <div>
+                                    <p class="text-sm text-blue-600 font-medium mb-2">Streaming Platform Analysis</p>
+                                    <h3 class="text-2xl font-bold text-[#36454F] font-heading">User Engagement & Revenue Optimization</h3>
+                                </div>
+                                <a href="https://github.com/Nitin-0017/SectionD_G13_NetFlixUserData" target="_blank" class="p-2.5 bg-white hover:bg-slate-50 rounded-full text-slate-500 hover:text-blue-600 transition-colors border border-slate-200 shadow-sm flex-shrink-0" aria-label="View Source Code">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                </a>
+                            </div>
+                            
+                            <div class="space-y-5 flex-grow">
+                                <div>
+                                    <h4 class="text-sm font-semibold text-slate-700 mb-1 uppercase tracking-wider">Context</h4>
+                                    <p class="text-slate-600 text-sm leading-relaxed">Analyzed a 10,000+ record streaming dataset to understand user behavior patterns and revenue drivers across different subscription tiers.</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-slate-700 mb-1 uppercase tracking-wider">Action</h4>
+                                    <p class="text-slate-600 text-sm leading-relaxed">Cleaned data using mode/median imputation, built pivot tables for revenue and engagement analysis, and designed an interactive dashboard with dynamic filters.</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-slate-700 mb-1 uppercase tracking-wider">Result</h4>
+                                    <p class="text-slate-600 text-sm leading-relaxed">Identified that premium tiers drive the highest revenue and a few countries account for the majority of platform revenue, enabling targeted optimization strategies.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-medium border border-blue-100">Google Sheets</span>
+                                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-medium border border-blue-100">Pivot Tables</span>
+                                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-medium border border-blue-100">Dashboarding</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 2 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <div>
-                            <h3 class="project-title">Zomato Restaurants Dashboard</h3>
-                            <p class="project-subtitle">Metropolitan Areas Analysis</p>
-                        </div>
-                        <div class="project-icon">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M3 3v18h18"/>
-                                <circle cx="9" cy="9" r="2"/>
-                                <circle cx="15" cy="15" r="2"/>
-                                <path d="M9 11v4"/>
-                                <path d="M15 13v-4"/>
+                <div class="bg-white rounded-3xl p-1 group hover:-translate-y-2 transition-transform duration-300 shadow-md border border-slate-200">
+                    <div class="bg-white rounded-[22px] h-full p-8 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity duration-300">
+                            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600">
+                                <path d="M3 3v18h18"/><circle cx="9" cy="9" r="2"/><circle cx="15" cy="15" r="2"/><path d="M9 11v4"/><path d="M15 13v-4"/>
                             </svg>
                         </div>
-                    </div>
-                    <div class="project-section">
-                        <p class="project-section-label">Context</p>
-                        <p class="project-section-content">Analyzed 1,23,657 rows of restaurant data across 13 Indian metro cities to understand dining patterns and performance metrics.</p>
-                    </div>
-                    <div class="project-section">
-                        <p class="project-section-label">Action</p>
-                        <p class="project-section-content">Performed end-to-end ETL, handled 26.1% null ratings via median imputation, removed 22,127 duplicates, and engineered KPIs including rating_gap and avg_item_votes.</p>
-                    </div>
-                    <div class="project-section">
-                        <p class="project-section-label">Result</p>
-                        <p class="project-section-content">Built a comprehensive Tableau dashboard visualizing rating gaps, top cuisines by engagement, bestseller tag impact, and pricing distribution across cities.</p>
-                    </div>
-                    <div class="project-section">
-                        <p class="project-section-label">Tools</p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Pandas</span>
-                            <span class="tag">Tableau</span>
-                            <span class="tag">ETL</span>
+                        
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="mb-6 flex justify-between items-start gap-4 relative z-20">
+                                <div>
+                                    <p class="text-sm text-blue-600 font-medium mb-2">Metropolitan Areas Analysis</p>
+                                    <h3 class="text-2xl font-bold text-[#36454F] font-heading">Zomato Restaurants Dashboard</h3>
+                                </div>
+                                <a href="https://github.com/harshitnub077/SectionD_GroupG6_ZomatoMetroAnalytics" target="_blank" class="p-2.5 bg-white hover:bg-slate-50 rounded-full text-slate-500 hover:text-blue-600 transition-colors border border-slate-200 shadow-sm flex-shrink-0" aria-label="View Source Code">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                </a>
+                            </div>
+                            
+                            <div class="space-y-5 flex-grow">
+                                <div>
+                                    <h4 class="text-sm font-semibold text-slate-700 mb-1 uppercase tracking-wider">Context</h4>
+                                    <p class="text-slate-600 text-sm leading-relaxed">Analyzed 1,23,657 rows of restaurant data across 13 Indian metro cities to understand dining patterns and performance metrics.</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-slate-700 mb-1 uppercase tracking-wider">Action</h4>
+                                    <p class="text-slate-600 text-sm leading-relaxed">Performed end-to-end ETL, handled 26.1% null ratings via median imputation, removed 22,127 duplicates, and engineered KPIs including rating_gap and avg_item_votes.</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-slate-700 mb-1 uppercase tracking-wider">Result</h4>
+                                    <p class="text-slate-600 text-sm leading-relaxed">Built a comprehensive Tableau dashboard visualizing rating gaps, top cuisines by engagement, bestseller tag impact, and pricing distribution across cities.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-medium border border-blue-100">Python</span>
+                                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-medium border border-blue-100">Pandas</span>
+                                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-medium border border-blue-100">Tableau</span>
+                                <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-medium border border-blue-100">ETL</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -157,161 +258,130 @@
     </section>
 
     <!-- Skills Section -->
-    <section id="skills">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-label">Expertise</p>
-                <h2 class="section-title">Skills</h2>
+    <section id="skills" class="py-24 px-6 relative z-10 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 text-center">
+                <p class="text-blue-600 font-medium mb-2 tracking-wide uppercase text-sm">Expertise</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-[#36454F] font-heading">Skills & Technologies</h2>
             </div>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-card-header">
-                        <div class="skill-card-icon">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polyline points="16 18 22 12 16 6"/>
-                                <polyline points="8 6 2 12 8 18"/>
-                            </svg>
-                        </div>
-                        <h3 class="skill-card-title">Languages</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+                
+                <!-- Skill Group 1 -->
+                <div class="glass-panel rounded-2xl p-6 hover:bg-slate-50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 mb-5 border border-blue-100">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                     </div>
-                    <div class="skill-items">
-                        <span class="skill-item">Python</span>
-                        <span class="skill-item">SQL</span>
-                    </div>
+                    <h3 class="text-lg font-bold text-[#36454F] mb-4 font-heading">Languages</h3>
+                    <ul class="space-y-2">
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>Python</li>
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>SQL</li>
+                    </ul>
                 </div>
 
-                <div class="skill-card">
-                    <div class="skill-card-header">
-                        <div class="skill-card-icon">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                                <line x1="8" y1="21" x2="16" y2="21"/>
-                                <line x1="12" y1="17" x2="12" y2="21"/>
-                            </svg>
-                        </div>
-                        <h3 class="skill-card-title">Libraries</h3>
+                <!-- Skill Group 2 -->
+                <div class="glass-panel rounded-2xl p-6 hover:bg-slate-50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 mb-5 border border-blue-100">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                     </div>
-                    <div class="skill-items">
-                        <span class="skill-item">Pandas</span>
-                        <span class="skill-item">NumPy</span>
-                        <span class="skill-item">Matplotlib</span>
-                    </div>
+                    <h3 class="text-lg font-bold text-[#36454F] mb-4 font-heading">Libraries</h3>
+                    <ul class="space-y-2">
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>Pandas</li>
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>NumPy</li>
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>Matplotlib</li>
+                    </ul>
                 </div>
 
-                <div class="skill-card">
-                    <div class="skill-card-header">
-                        <div class="skill-card-icon">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="3" width="18" height="18" rx="2"/>
-                                <path d="M3 9h18"/>
-                                <path d="M9 21V9"/>
-                            </svg>
-                        </div>
-                        <h3 class="skill-card-title">Visualization</h3>
+                <!-- Skill Group 3 -->
+                <div class="glass-panel rounded-2xl p-6 hover:bg-slate-50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 mb-5 border border-blue-100">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
                     </div>
-                    <div class="skill-items">
-                        <span class="skill-item">Tableau</span>
-                        <span class="skill-item">Google Sheets</span>
-                        <span class="skill-item">Looker Studio</span>
-                    </div>
+                    <h3 class="text-lg font-bold text-[#36454F] mb-4 font-heading">Visualization</h3>
+                    <ul class="space-y-2">
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>Tableau</li>
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>Google Sheets</li>
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>Looker Studio</li>
+                    </ul>
                 </div>
 
-                <div class="skill-card">
-                    <div class="skill-card-header">
-                        <div class="skill-card-icon">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-                            </svg>
-                        </div>
-                        <h3 class="skill-card-title">Tools</h3>
+                <!-- Skill Group 4 -->
+                <div class="glass-panel rounded-2xl p-6 hover:bg-slate-50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 mb-5 border border-blue-100">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
                     </div>
-                    <div class="skill-items">
-                        <span class="skill-item">Excel</span>
-                        <span class="skill-item">Google Sheets</span>
-                        <span class="skill-item">Kaggle</span>
-                    </div>
+                    <h3 class="text-lg font-bold text-[#36454F] mb-4 font-heading">Tools</h3>
+                    <ul class="space-y-2">
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>Excel</li>
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>Google Sheets</li>
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>Kaggle</li>
+                    </ul>
                 </div>
 
-                <div class="skill-card">
-                    <div class="skill-card-header">
-                        <div class="skill-card-icon">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-                                <polyline points="2 17 12 22 22 17"/>
-                                <polyline points="2 12 12 17 22 12"/>
-                            </svg>
-                        </div>
-                        <h3 class="skill-card-title">Core Skills</h3>
+                <!-- Skill Group 5 -->
+                <div class="glass-panel rounded-2xl p-6 hover:bg-slate-50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 mb-5 border border-blue-100">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                     </div>
-                    <div class="skill-items">
-                        <span class="skill-item">Data Cleaning</span>
-                        <span class="skill-item">EDA</span>
-                        <span class="skill-item">Dashboarding</span>
-                        <span class="skill-item">Feature Engineering</span>
-                    </div>
+                    <h3 class="text-lg font-bold text-[#36454F] mb-4 font-heading">Core Skills</h3>
+                    <ul class="space-y-2">
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>Data Cleaning</li>
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>EDA</li>
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>Dashboarding</li>
+                        <li class="text-slate-600 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mr-2"></span>Feature Eng.</li>
+                    </ul>
                 </div>
+
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-label">Connect</p>
-                <h2 class="section-title">Get in Touch</h2>
+    <section id="contact" class="py-24 px-6 relative z-10">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-12 text-center">
+                <p class="text-blue-600 font-medium mb-2 tracking-wide uppercase text-sm">Connect</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-[#36454F] font-heading">Get in Touch</h2>
             </div>
-            <div class="contact-grid">
-                <a href="mailto:piyush.raj24012006@gmail.com" class="contact-card">
-                    <div class="contact-card-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                            <polyline points="22,6 12,13 2,6"/>
-                        </svg>
+            
+            <div class="grid sm:grid-cols-2 gap-4">
+                <a href="mailto:piyush.raj24012006@gmail.com" class="glass-panel rounded-2xl p-6 flex items-center hover:bg-slate-50 hover:-translate-y-1 transition-all group border border-slate-200">
+                    <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 mr-4 group-hover:scale-110 transition-transform border border-blue-100">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                     </div>
-                    <div class="contact-card-info">
-                        <p class="contact-card-label">Email</p>
-                        <p class="contact-card-value">piyush.raj24012006@gmail.com</p>
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium">Email</p>
+                        <p class="text-[#36454F] font-semibold">piyush.raj24012006@gmail.com</p>
                     </div>
                 </a>
 
-                <a href="https://www.linkedin.com/in/piyush-raj-439930323/" target="_blank" class="contact-card">
-                    <div class="contact-card-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                            <rect x="2" y="9" width="4" height="12"/>
-                            <circle cx="4" cy="4" r="2"/>
-                        </svg>
+                <a href="https://www.linkedin.com/in/piyush-raj-439930323/" target="_blank" class="glass-panel rounded-2xl p-6 flex items-center hover:bg-slate-50 hover:-translate-y-1 transition-all group border border-slate-200">
+                    <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 mr-4 group-hover:scale-110 transition-transform border border-blue-100">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                     </div>
-                    <div class="contact-card-info">
-                        <p class="contact-card-label">LinkedIn</p>
-                        <p class="contact-card-value">piyush-raj-439930323</p>
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium">LinkedIn</p>
+                        <p class="text-[#36454F] font-semibold">piyush-raj-439930323</p>
                     </div>
                 </a>
 
-                <a href="https://github.com/Piyush-08-bot" target="_blank" class="contact-card">
-                    <div class="contact-card-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                        </svg>
+                <a href="https://github.com/Piyush-08-bot" target="_blank" class="glass-panel rounded-2xl p-6 flex items-center hover:bg-slate-50 hover:-translate-y-1 transition-all group border border-slate-200">
+                    <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 mr-4 group-hover:scale-110 transition-transform border border-blue-100">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
                     </div>
-                    <div class="contact-card-info">
-                        <p class="contact-card-label">GitHub</p>
-                        <p class="contact-card-value">Piyush-08-bot</p>
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium">GitHub</p>
+                        <p class="text-[#36454F] font-semibold">Piyush-08-bot</p>
                     </div>
                 </a>
 
-                <a href="https://www.kaggle.com/piyushraj2024" target="_blank" class="contact-card">
-                    <div class="contact-card-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                            <path d="M2 17l10 5 10-5"/>
-                            <path d="M2 12l10 5 10-5"/>
-                        </svg>
+                <a href="https://www.kaggle.com/piyushraj2024" target="_blank" class="glass-panel rounded-2xl p-6 flex items-center hover:bg-slate-50 hover:-translate-y-1 transition-all group border border-slate-200">
+                    <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 mr-4 group-hover:scale-110 transition-transform border border-blue-100">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                     </div>
-                    <div class="contact-card-info">
-                        <p class="contact-card-label">Kaggle</p>
-                        <p class="contact-card-value">piyushraj2024</p>
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium">Kaggle</p>
+                        <p class="text-[#36454F] font-semibold">piyushraj2024</p>
                     </div>
                 </a>
             </div>
@@ -319,16 +389,16 @@
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <p class="footer-text">&copy; 2024 Piyush Raj. All rights reserved.</p>
-            <div class="footer-links">
-                <a href="https://github.com/Piyush-08-bot/DVA_portfolio" target="_blank" class="footer-link">Source</a>
-                <a href="https://drive.google.com/uc?export=download&id=1LAfITtivnQy-Nu_eslj0Vo_uFyUuHAfn" target="_blank" class="footer-link">Resume</a>
+    <footer class="border-t border-slate-200 py-8 px-6 mt-12 text-center bg-white">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between">
+            <p class="text-slate-500 text-sm mb-4 md:mb-0">&copy; 2024 Piyush Raj. All rights reserved.</p>
+            <div class="flex space-x-6">
+                <a href="https://github.com/Piyush-08-bot/DVA_portfolio" target="_blank" class="text-slate-500 hover:text-blue-600 transition-colors text-sm font-medium">Source Code</a>
+                <a href="https://drive.google.com/uc?export=download&id=1LAfITtivnQy-Nu_eslj0Vo_uFyUuHAfn" target="_blank" class="text-slate-500 hover:text-blue-600 transition-colors text-sm font-medium">Resume</a>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script type="module" src="./script.js"></script>
 </body>
 </html>

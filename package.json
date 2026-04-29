@@ -1,0 +1,30 @@
+{
+  "name": "dva-portfolio",
+  "version": "1.0.0",
+  "description": "A professional portfolio showcasing data analysis and visualization work with a clean, data-driven aesthetic.",
+  "main": "script.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Piyush-08-bot/DVA_portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Piyush-08-bot/DVA_portfolio/issues"
+  },
+  "homepage": "https://github.com/Piyush-08-bot/DVA_portfolio#readme",
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.4",
+    "autoprefixer": "^10.5.0",
+    "postcss": "^8.5.12",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.0.10"
+  }
+}
